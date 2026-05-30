@@ -23,6 +23,7 @@ fn main() {
         println!("cargo:rustc-check-cfg=cfg(proc_macro_span)");
         println!("cargo:rustc-check-cfg=cfg(proc_macro_span_file)");
         println!("cargo:rustc-check-cfg=cfg(proc_macro_span_location)");
+        println!("cargo:rustc-check-cfg=cfg(proc_macro_set_group_span)");
         println!("cargo:rustc-check-cfg=cfg(procmacro2_backtrace)");
         println!("cargo:rustc-check-cfg=cfg(procmacro2_build_probe)");
         println!("cargo:rustc-check-cfg=cfg(procmacro2_nightly_testing)");

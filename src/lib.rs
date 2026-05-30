@@ -88,6 +88,7 @@
 #![cfg_attr(any(proc_macro_span, super_unstable), feature(proc_macro_span))]
 #![cfg_attr(super_unstable, feature(proc_macro_def_site))]
 #![cfg_attr(docsrs, feature(doc_cfg))]
+#![feature(proc_macro_set_group_span)]
 #![deny(unsafe_op_in_unsafe_fn)]
 #![allow(
     clippy::cast_lossless,
@@ -793,6 +794,26 @@ impl Group {
     /// tokens at the level of the `Group`.
     pub fn set_span(&mut self, span: Span) {
         self.inner.set_span(span.inner);
+    }
+
+    /// Configures the span for this `Group`'s opening delimiter.
+    ///
+    /// ```text
+    /// pub fn span_open(&self) -> Span {
+    ///                 ^
+    /// ```
+    pub fn set_span_open(&mut self, span: Span) {
+        self.inner.set_span_open(span.inner);
+    }
+
+    /// Configures the span for this `Group`'s closing delimiter.
+    ///
+    /// ```text
+    /// pub fn span_close(&self) -> Span {
+    ///                        ^
+    /// ```
+    pub fn set_span_close(&mut self, span: Span) {
+        self.inner.set_span_close(span.inner);
     }
 }
 
